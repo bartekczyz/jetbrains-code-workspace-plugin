@@ -5,16 +5,9 @@ import com.intellij.ide.SelectInTarget
 import com.intellij.ide.projectView.ViewSettings
 import com.intellij.ide.projectView.impl.ProjectAbstractTreeStructureBase
 import com.intellij.ide.projectView.impl.ProjectViewPane
-import com.intellij.ide.projectView.impl.ProjectViewTree
 import com.intellij.ide.util.treeView.AbstractTreeNode
 import com.intellij.openapi.project.Project
-import com.intellij.ui.ScrollPaneFactory
-import com.intellij.ui.tree.AsyncTreeModel
-import com.intellij.ui.tree.StructureTreeModel
-import com.intellij.util.concurrency.Invoker
 import javax.swing.Icon
-import javax.swing.JComponent
-import javax.swing.tree.DefaultTreeModel
 
 /**
  * Custom project view pane that displays workspace folders.
