@@ -1,5 +1,7 @@
 # Code Workspace Plugin for JetBrains IDEs
 
+<!-- Plugin description -->
+
 A JetBrains IDE plugin that brings Visual Studio Code's workspace functionality to IntelliJ IDEA, WebStorm, PHPStorm, PyCharm, and other JetBrains IDEs.
 
 ## Features
@@ -12,6 +14,8 @@ A JetBrains IDE plugin that brings Visual Studio Code's workspace functionality 
 - **🔄 Context Menu Integration**: Right-click folders to add/remove from workspace
 - **💾 Persistent**: Workspace configuration saved between IDE sessions
 - **🔁 Live Reload**: Automatically reloads when `.code-workspace` file changes
+
+<!-- Plugin description end -->
 
 ## Installation
 
