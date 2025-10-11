@@ -38,3 +38,13 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+### Qodana ###
+.qodana/
+qodana.sarif.json
+
+### IntelliJ Platform ###
+.intellijPlatform/
+
+### Logs ###
+*.log
