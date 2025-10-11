@@ -24,6 +24,9 @@ dependencies {
         // Add necessary plugin dependencies for compilation here, example:
         // bundledPlugin("com.intellij.java")
     }
+
+    // Gson for parsing .code-workspace files
+    implementation("com.google.code.gson:gson:2.10.1")
 }
 
 intellijPlatform {

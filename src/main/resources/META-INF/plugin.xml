@@ -5,16 +5,38 @@
 
     <!-- Public plugin name should be written in Title Case.
          Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-name -->
-    <name>Code_workspace</name>
+    <name>Code Workspace</name>
 
     <!-- A displayed Vendor name or Organization ID displayed on the Plugins Page. -->
-    <vendor url="https://www.yourcompany.com">YourCompany</vendor>
+    <vendor url="https://github.com/bartlomiejczyz">Bartłomiej Czyz</vendor>
 
     <!-- Description of the plugin displayed on the Plugin Page and IDE Plugin Manager.
          Guidelines: https://plugins.jetbrains.com/docs/marketplace/best-practices-for-listing.html#plugin-description -->
     <description><![CDATA[
-        Enter short description for your plugin here.<br>
-        <em>most HTML tags may be used</em>
+        Brings VS Code's workspace functionality to JetBrains IDEs.
+        Pin directories to your project tree view and manage multi-root workspaces.
+
+        <br><br>
+        <b>Features:</b>
+        <ul>
+            <li>Automatically detects .code-workspace files in project root</li>
+            <li>Pin multiple directories to project view</li>
+            <li>Import/Export .code-workspace files</li>
+            <li>Manage workspace folders via settings panel</li>
+            <li>Compatible with all JetBrains IDEs</li>
+            <li>Custom workspace view tab in Project tool window</li>
+            <li>Live reload when workspace file changes</li>
+        </ul>
+
+        <br>
+        <b>Usage:</b>
+        <ul>
+            <li>Use the toolbar actions to add folders to workspace</li>
+            <li>Right-click folders to add/remove from workspace</li>
+            <li>Import existing VS Code .code-workspace files</li>
+            <li>Export your workspace configuration to share with others</li>
+            <li>Switch to "Workspace" view in Project tool window</li>
+        </ul>
     ]]></description>
 
     <!-- Product and plugin compatibility requirements.
@@ -24,6 +46,68 @@
     <!-- Extension points defined by the plugin.
          Read more: https://plugins.jetbrains.com/docs/intellij/plugin-extension-points.html -->
     <extensions defaultExtensionNs="com.intellij">
+        <!-- Startup activity for auto-loading workspace files -->
+        <postStartupActivity implementation="it.czyz.code_workspace.startup.WorkspaceStartupActivity"/>
 
+        <!-- Notification group for workspace notifications -->
+        <notificationGroup id="Code Workspace" displayType="BALLOON"/>
+
+        <!-- Settings UI -->
+        <projectConfigurable
+            parentId="project.propVCSSupport.Mappings"
+            instance="it.czyz.code_workspace.ui.WorkspaceSettingsConfigurable"
+            id="it.czyz.code_workspace.settings"
+            displayName="Code Workspace"
+            nonDefaultProject="true"/>
+
+        <!-- Custom Project View Pane -->
+        <projectViewPane implementation="it.czyz.code_workspace.view.WorkspaceProjectViewPane"/>
+
+        <!-- Tree Structure Provider (optional) -->
+        <treeStructureProvider implementation="it.czyz.code_workspace.view.WorkspaceTreeStructureProvider"/>
     </extensions>
+
+    <!-- Actions -->
+    <actions>
+        <!-- Main toolbar actions -->
+        <group id="CodeWorkspace.ToolbarActions" text="Code Workspace" popup="true">
+            <add-to-group group-id="MainToolBar" anchor="last"/>
+
+            <action id="CodeWorkspace.AddFolder"
+                    class="it.czyz.code_workspace.actions.AddWorkspaceFolderAction"
+                    text="Add Folder to Workspace"
+                    description="Add a directory to the workspace"
+                    icon="AllIcons.General.Add"/>
+
+            <action id="CodeWorkspace.ImportWorkspace"
+                    class="it.czyz.code_workspace.actions.ImportWorkspaceAction"
+                    text="Import .code-workspace File"
+                    description="Import folders from a VS Code workspace file"
+                    icon="AllIcons.Actions.Install"/>
+
+            <action id="CodeWorkspace.ExportWorkspace"
+                    class="it.czyz.code_workspace.actions.ExportWorkspaceAction"
+                    text="Export to .code-workspace File"
+                    description="Export current workspace to a file"
+                    icon="AllIcons.ToolbarDecorator.Export"/>
+        </group>
+
+        <!-- Context menu actions -->
+        <group id="CodeWorkspace.ContextMenu">
+            <add-to-group group-id="ProjectViewPopupMenu" anchor="last"/>
+            <separator/>
+
+            <action id="CodeWorkspace.AddFolderContext"
+                    class="it.czyz.code_workspace.actions.AddWorkspaceFolderFromContextAction"
+                    text="Add to Workspace"
+                    description="Add this folder to the workspace"
+                    icon="AllIcons.General.Add"/>
+
+            <action id="CodeWorkspace.RemoveFolder"
+                    class="it.czyz.code_workspace.actions.RemoveWorkspaceFolderAction"
+                    text="Remove from Workspace"
+                    description="Remove this folder from the workspace"
+                    icon="AllIcons.General.Remove"/>
+        </group>
+    </actions>
 </idea-plugin>
