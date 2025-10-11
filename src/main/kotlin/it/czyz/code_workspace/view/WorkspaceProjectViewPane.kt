@@ -41,9 +41,6 @@ class WorkspaceProjectViewPane(project: Project) : ProjectViewPane(project) {
         const val TITLE = "Workspace"
     }
 
-    private var treeModel: StructureTreeModel<ProjectAbstractTreeStructureBase>? = null
-    private var asyncTreeModel: AsyncTreeModel? = null
-
     override fun getTitle(): String = TITLE
 
     override fun getIcon(): Icon = AllIcons.Nodes.Folder
@@ -51,39 +48,6 @@ class WorkspaceProjectViewPane(project: Project) : ProjectViewPane(project) {
     override fun getId(): String = ID
 
     override fun getWeight(): Int = 5
-
-    override fun createComponent(): JComponent {
-        val treeStructure = createStructure()
-
-        // Create structure tree model with async support
-        treeModel = StructureTreeModel<ProjectAbstractTreeStructureBase>(treeStructure, null, Invoker.forBackgroundThreadWithReadAction(this), this)
-
-        // Create async tree model
-        asyncTreeModel = AsyncTreeModel(treeModel!!, this)
-
-        // Create tree using ProjectViewTree - it has all native behavior built-in
-        val tree = createTree(DefaultTreeModel(null))
-
-        // CRITICAL: Set myTree field so parent class can wire up all event handlers
-        myTree = tree
-
-        // Set the async model
-        tree.model = asyncTreeModel
-        tree.isRootVisible = false
-        tree.showsRootHandles = true
-
-        // Return in scroll pane - parent class handles all event wiring
-        return ScrollPaneFactory.createScrollPane(tree)
-    }
-
-    /**
-     * Creates the tree component.
-     * This follows the pattern from ProjectViewPane - just return a basic ProjectViewTree.
-     * The parent class and ProjectViewTree itself handle all the event wiring.
-     */
-    override fun createTree(treeModel: DefaultTreeModel): ProjectViewTree {
-        return ProjectViewTree(treeModel)
-    }
 
     /**
      * Creates the tree structure that defines what nodes appear and how they're organized.
@@ -95,15 +59,6 @@ class WorkspaceProjectViewPane(project: Project) : ProjectViewPane(project) {
 
     override fun getTreeStructure(): ProjectAbstractTreeStructureBase {
         return createStructure()
-    }
-
-    override fun updateFromRoot(restoreExpandedPaths: Boolean): com.intellij.openapi.util.ActionCallback {
-        // Invalidate and rebuild tree model
-        treeModel?.invalidateAsync()
-
-        val callback = com.intellij.openapi.util.ActionCallback()
-        callback.setDone()
-        return callback
     }
 
     override fun createSelectInTarget(): SelectInTarget {
@@ -157,8 +112,6 @@ class WorkspaceProjectViewPane(project: Project) : ProjectViewPane(project) {
     }
 
     override fun dispose() {
-        asyncTreeModel = null
-        treeModel = null
         super.dispose()
     }
 }
