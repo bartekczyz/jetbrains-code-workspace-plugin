@@ -40,7 +40,7 @@ class WorkspaceProjectViewPane(project: Project) : ProjectViewPane(project) {
 
     override fun getId(): String = ID
 
-    override fun getWeight(): Int = 5
+    override fun getWeight(): Int = 1
 
     /**
      * Creates the tree structure that defines what nodes appear and how they're organized.
